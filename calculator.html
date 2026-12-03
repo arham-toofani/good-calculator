@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Result Calculator</title>
+
+    <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <header class="page-header">
+            <span class="eyebrow">ACADEMIC PORTAL</span>
+            <h1>Student Result Calculator</h1>
+            <p>Calculate your academic performance in seconds.</p>
+        </header>
+
+        <div class="calculator-layout">
+
+            <section class="form-card">
+
+                <div class="section-heading">
+                    <span class="step-number">01</span>
+                    <div>
+                        <h2>Student Details</h2>
+                        <p>Enter your information and marks.</p>
+                    </div>
+                </div>
+
+                <form id="resultForm" novalidate>
+
+                    <div class="field">
+                        <label for="studentName">Student Name</label>
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Enter student name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="english">
+                            English <span>(Out of 100)</span>
+                        </label>
+                        <input
+                            type="number"
+                            id="english"
+                            placeholder="e.g. 85"
+                            min="0"
+                            max="100"
+                            step="1"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="computer">
+                            Computer <span>(Out of 100)</span>
+                        </label>
+                        <input
+                            type="number"
+                            id="computer"
+                            placeholder="e.g. 92"
+                            min="0"
+                            max="100"
+                            step="1"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="maths">
+                            Mathematics <span>(Out of 100)</span>
+                        </label>
+                        <input
+                            type="number"
+                            id="maths"
+                            placeholder="e.g. 78"
+                            min="0"
+                            max="100"
+                            step="1"
+                            required
+                        >
+                    </div>
+
+                    <p id="errorMessage" class="error-message"
+                       role="alert" aria-live="polite" hidden></p>
+
+                    <button type="submit" class="calculate-btn">
+                        Calculate Result
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <p class="form-note">
+                        Maximum marks: 300 &bull; Passing marks: 40 per subject
+                    </p>
+
+                </form>
+
+            </section>
+
+            <section id="result" class="result-card" hidden
+                     aria-live="polite">
+
+                <div class="result-top">
+                    <div>
+                        <span class="eyebrow">ACADEMIC REPORT</span>
+                        <h2>Your Result</h2>
+                    </div>
+
+                    <span id="statusBadge" class="status-badge">PASS</span>
+                </div>
+
+                <div class="student-info">
+                    <span>STUDENT NAME</span>
+                    <h3 id="showName">-</h3>
+                </div>
+
+                <div class="percentage-box">
+                    <span>Overall Percentage</span>
+                    <strong id="showPercentage">0%</strong>
+                    <div class="progress-track">
+                        <div id="progressBar" class="progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="result-stats">
+
+                    <div class="stat-box">
+                        <span>Total Marks</span>
+                        <strong>
+                            <span id="showTotal">0</span>
+                            <small>/ 300</small>
+                        </strong>
+                    </div>
+
+                    <div class="stat-box">
+                        <span>Final Grade</span>
+                        <strong id="showGrade">-</strong>
+                    </div>
+
+                </div>
+
+                <div class="subject-breakdown">
+                    <h3>Subject Breakdown</h3>
+
+                    <div class="subject-row">
+                        <span>English</span>
+                        <strong id="showEnglish">-</strong>
+                    </div>
+
+                    <div class="subject-row">
+                        <span>Computer</span>
+                        <strong id="showComputer">-</strong>
+                    </div>
+
+                    <div class="subject-row">
+                        <span>Mathematics</span>
+                        <strong id="showMaths">-</strong>
+                    </div>
+                </div>
+
+                <div id="message" class="performance-message">
+                    Your performance message will appear here.
+                </div>
+
+                <button type="button" id="resetBtn" class="reset-btn">
+                    Calculate Another Result
+                </button>
+
+            </section>
+
+            <aside id="resultPlaceholder" class="result-placeholder">
+                <div class="placeholder-icon" aria-hidden="true">✓</div>
+                <h2>Your Results Await</h2>
+                <p>
+                    Fill in your student details and marks.
+                    Your academic report will appear here.
+                </p>
+
+                <div class="placeholder-divider"></div>
+
+                <div class="placeholder-detail">
+                    <span>01</span>
+                    <p>Enter your subject marks</p>
+                </div>
+
+                <div class="placeholder-detail">
+                    <span>02</span>
+                    <p>Calculate your percentage</p>
+                </div>
+
+                <div class="placeholder-detail">
+                    <span>03</span>
+                    <p>View your final grade</p>
+                </div>
+            </aside>
+
+        </div>
+
+        <footer>
+            Student Result Calculator <span>&bull;</span> Academic Performance Tool
+        </footer>
+
+    </main>
+
+    <script src="calculator.js"></script>
+</body>
+</html>
